@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Балкомхлебопродукт — Складской учёт</title>
+<link rel="stylesheet" href="css/style.css?v=5">
+<script defer src="js/data.js?v=4"></script><script defer src="js/access.js?v=4"></script><script defer src="js/excel.js?v=4"></script><script defer src="js/dashboard.js?v=5"></script><script defer src="js/app.js?v=5"></script><script defer src="js/admin.js?v=5"></script>
+</head>
+<body>
+<section id="login" class="login"><form id="loginForm" class="login-card">
+<h1>Складской учёт</h1><p>АО «Балкомхлебопродукт»</p>
+<label>Логин<input id="loginName" autocomplete="username" required placeholder="Введите логин"></label>
+<label>Пароль<input id="password" type="password" autocomplete="current-password" required placeholder="Введите пароль"></label>
+<div id="loginError" role="alert"></div><button class="primary">Войти в систему</button>
+<div class="quick-login"><p>Быстрый вход</p><button type="button" data-quick="admin">Администратор</button><button type="button" data-quick="store">Кладовщик</button><button type="button" data-quick="manager">Руководитель</button></div></form></section>
+<div id="app" hidden>
+<aside><div class="brand"><div>Балкомхлебопродукт<small>Складской учёт</small></div></div><nav id="nav"></nav><div class="aside-bottom">АО «Балкомхлебопродукт»<br><small>г. Балашов</small></div></aside>
+<main><header><div><span class="muted">АО «Балкомхлебопродукт»</span><h1 id="title">Обзор склада</h1></div><div class="account"><span id="user"></span><button id="logout">Выйти</button></div></header><section id="content"></section></main>
+</div>
+<dialog id="operation"><form id="operationForm"><div class="dialog-head"><h2>Новая операция</h2><button type="button" id="closeDialog" aria-label="Закрыть">×</button></div>
+<label>Тип операции<select name="type"><option value="receipt">Поступление зерна</option><option value="production">Выпуск муки</option><option value="shipment">Отгрузка</option></select></label>
+<label>Продукция<select name="product"></select></label><label>Количество, кг<input name="quantity" type="number" min="1" step="1" required></label><div id="materialFields" hidden><label>Зерно для переработки<select name="material"></select></label><label>Расход зерна, кг<input name="consumed" type="number" min="1" step="1"></label><p class="hint">Количество муки должно быть меньше или равно расходу зерна.</p></div><label>Дата<input name="date" type="date" required></label><label>Контрагент / примечание<input name="note" maxlength="120" required></label><label id="revisionField" hidden>Причина исправления<input name="revisionReason" maxlength="200"></label><p id="formError" role="alert"></p><button class="primary">Сохранить операцию</button></form></dialog>
+<dialog id="staffDialog"><form id="staffForm"><div class="dialog-head"><h2>Учётная запись</h2><button type="button" onclick="this.closest('dialog').close()">×</button></div><input name="id" type="hidden"><label>ФИО<input name="name" required maxlength="100"></label><label>Логин<input name="login" required maxlength="32"></label><label>Пароль<input name="password" type="password" maxlength="100"></label><label>Роль<select name="role"><option value="store">Кладовщик</option><option value="manager">Руководитель</option><option value="admin">Администратор</option></select></label><p id="staffError" role="alert"></p><button class="primary">Сохранить</button></form></dialog><dialog id="productDialog"><form id="productForm"><div class="dialog-head"><h2>Карточка продукции</h2><button type="button" onclick="this.closest('dialog').close()">×</button></div><input name="id" type="hidden"><label>Название<input name="name" required maxlength="100"></label><label>Категория<select name="group"><option>Зерно</option><option>Мука</option></select></label><label>Место хранения<input name="stock" required maxlength="100"></label><label>Минимальный остаток, кг<input name="min" required type="number" min="0" step="1"></label><p id="productError" role="alert"></p><button class="primary">Сохранить</button></form></dialog><dialog id="cancelDialog"><form id="cancelForm"><div class="dialog-head"><h2>Отмена операции</h2><button type="button" onclick="this.closest('dialog').close()">×</button></div><p>Складские остатки будут пересчитаны. Запись останется в истории.</p><input type="hidden" name="id"><label>Причина отмены<input name="reason" maxlength="200" required></label><p id="cancelError" role="alert"></p><button class="primary">Подтвердить отмену</button></form></dialog><div id="toast" role="status"></div>
+</body></html>
+
